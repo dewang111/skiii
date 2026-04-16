@@ -2,219 +2,182 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>JavaScript 基础</title>
+    <title>JavaScript 基础知识点</title>
 </head>
 <body>
-    <h1>JavaScript 基础示例</h1>
-    <p>打开浏览器控制台查看输出（按 F12）</p>
+    <h1>JavaScript 基础知识点</h1>
 
     <script>
-        // ==================== 变量定义 ====================
-        // var：函数作用域，可重复声明（不推荐）
-        var oldStyle = "使用 var 定义";
+    // ============================================
+    // 1. 变量定义
+    // ============================================
+    // var: 函数作用域，存在变量提升（已不推荐使用）
+    var name = "Alice";
 
-        // let：块级作用域，不能重复声明
-        let blockScope = "使用 let 定义";
+    // let: 块级作用域，推荐在局部作用域内使用
+    let age = 25;
 
-        // const：块级作用域，声明时必须赋值，且不能重新赋值
-        const CONSTANT = "常量无法修改";
+    // const: 块级作用域，用于定义常量，定义后不可重新赋值
+    const PI = 3.14159;
 
-        // ==================== 变量类型 ====================
-        // 数值类型（Number）
-        let num = 42;
-        let floatNum = 3.14;
+    console.log("=== 变量定义 ===");
+    console.log("name:", name);  // 输出: Alice
+    console.log("age:", age);    // 输出: 25
+    console.log("PI:", PI);       // 输出: 3.14159
 
-        // 字符串类型（String）
-        let str = "Hello";
-        let str2 = 'World';
+    // ============================================
+    // 2. 变量类型
+    // ============================================
+    // 基本类型（Primitive Types）
+    var str = "字符串";           // string: 字符串
+    var num = 100;               // number: 数字（整数或浮点数）
+    var isTrue = true;           // boolean: 布尔值
+    var nothing = null;          // null: 空值
+    var notDefined;              // undefined: 未定义
+    var id = Symbol("id");       // symbol: 唯一标识符
 
-        // 布尔类型（Boolean）
-        let isTrue = true;
-        let isFalse = false;
+    // 引用类型（Reference Types）
+    var arr = [1, 2, 3];         // array: 数组
+    var obj = { name: "Bob" };   // object: 对象
 
-        // 未定义类型（Undefined）
-        let undefinedVar;
+    console.log("\n=== 变量类型 ===");
+    console.log("str 类型:", typeof str);              // string
+    console.log("num 类型:", typeof num);              // number
+    console.log("isTrue 类型:", typeof isTrue);        // boolean
+    console.log("nothing 类型:", typeof nothing);      // object（JS的历史bug）
+    console.log("notDefined 类型:", typeof notDefined); // undefined
+    console.log("arr 类型:", typeof arr);             // object
+    console.log("obj 类型:", typeof obj);             // object
 
-        // 空值（Null）
-        let nullVar = null;
+    // ============================================
+    // 3. 表达式
+    // ============================================
+    // 算术表达式
+    var a = 10, b = 3;
+    var sum = a + b;       // 加法: 13
+    var diff = a - b;      // 减法: 7
+    var product = a * b;   // 乘法: 30
+    var quotient = a / b;  // 除法: 3.333...
+    var remainder = a % b; // 取余: 1
 
-        // 对象类型（Object）
-        let person = {
-            name: "张三",
-            age: 25
-        };
+    // 比较表达式（返回布尔值）
+    var equal = (a == b);        // 宽松相等: false
+    var strictEqual = (a === b); // 严格相等: false
+    var greater = (a > b);        // 大于: true
 
-        // 数组类型（Array）
-        let arr = [1, 2, 3, 4, 5];
+    // 逻辑表达式
+    var andResult = (a > 5) && (b < 5);  // 逻辑与: true
+    var orResult = (a > 5) || (b > 5);   // 逻辑或: true
+    var notResult = !false;              // 逻辑非: true
 
-        // typeof 操作符：检测变量类型
-        console.log("=== 变量类型检测 ===");
-        console.log("num 类型:", typeof num);           // number
-        console.log("str 类型:", typeof str);           // string
-        console.log("isTrue 类型:", typeof isTrue);     // boolean
-        console.log("undefinedVar 类型:", typeof undefinedVar); // undefined
-        console.log("nullVar 类型:", typeof nullVar);  // object（历史遗留问题）
-        console.log("person 类型:", typeof person);     // object
-        console.log("arr 类型:", typeof arr);           // object
+    // 三元表达式
+    var max = (a > b) ? a : b;  // 条件 ? 值1 : 值2
 
-        // ==================== 表达式 ====================
-        console.log("=== 表达式运算 ===");
+    console.log("\n=== 表达式 ===");
+    console.log("sum:", sum, "diff:", diff, "product:", product);
+    console.log("quotient:", quotient, "remainder:", remainder);
+    console.log("equal:", equal, "strictEqual:", strictEqual);
+    console.log("max (三元表达式):", max);
+    console.log("andResult:", andResult, "orResult:", orResult, "notResult:", notResult);
 
-        // 算术表达式
-        let a = 10, b = 3;
-        console.log("a + b =", a + b);   // 13
-        console.log("a - b =", a - b);   // 7
-        console.log("a * b =", a * b);   // 30
-        console.log("a / b =", a / b);   // 3.333...
-        console.log("a % b =", a % b);   // 1（取余）
+    // ============================================
+    // 4. 流程控制
+    // ============================================
+    console.log("\n=== 流程控制 ===");
 
-        // 自增/自减
-        let c = 5;
-        console.log("c++ =", c++);       // 5（先返回值再自增）
-        console.log("++c =", ++c);       // 7（先自增再返回值）
+    // if...else 语句
+    var score = 85;
+    if (score >= 90) {
+        console.log("成绩等级: A");
+    } else if (score >= 80) {
+        console.log("成绩等级: B");  // 会执行这里
+    } else if (score >= 70) {
+        console.log("成绩等级: C");
+    } else {
+        console.log("成绩等级: D");
+    }
 
-        // 比较表达式（返回布尔值）
-        console.log("5 > 3:", 5 > 3);    // true
-        console.log("5 == '5':", 5 == '5');  // true（松散相等，类型转换）
-        console.log("5 === '5':", 5 === '5'); // false（严格相等，不转换类型）
+    // for 循环
+    console.log("for 循环输出 1-5:");
+    for (var i = 1; i <= 5; i++) {
+        console.log("  i =", i);
+    }
 
-        // 逻辑表达式
-        console.log("true && false:", true && false);  // false
-        console.log("true || false:", true || false);   // true
-        console.log("!true:", !true);                  // false
+    // for...of 循环（遍历数组）
+    var fruits = ["苹果", "香蕉", "橙子"];
+    console.log("for...of 遍历数组:");
+    for (var fruit of fruits) {
+        console.log("  水果:", fruit);
+    }
 
-        // 字符串拼接
-        console.log("'Hello' + ' ' + 'World' =", 'Hello' + ' ' + 'World');
+    // while 循环
+    var count = 0;
+    console.log("while 循环:");
+    while (count < 3) {
+        console.log("  count =", count);
+        count++;
+    }
 
-        // 三元表达式
-        let age = 20;
-        let status = age >= 18 ? "成年人" : "未成年";
-        console.log("三元表达式结果:", status);
+    // switch 语句
+    var day = 3;
+    console.log("switch 语句:");
+    switch (day) {
+        case 1:
+            console.log("  今天是星期一");
+            break;
+        case 2:
+            console.log("  今天是星期二");
+            break;
+        case 3:
+            console.log("  今天是星期三");  // 会执行这里
+            break;
+        default:
+            console.log("  未知日期");
+    }
 
-        // ==================== 流程控制 - 分支（if） ====================
-        console.log("=== 分支结构 ===");
+    // ============================================
+    // 5. 函数
+    // ============================================
+    console.log("\n=== 函数 ===");
 
-        let score = 85;
-        if (score >= 90) {
-            console.log("成绩等级：A");
-        } else if (score >= 80) {
-            console.log("成绩等级：B");
-        } else if (score >= 60) {
-            console.log("成绩等级：C");
-        } else {
-            console.log("成绩等级：D");
-        }
+    // 函数声明
+    function greet(name) {
+        return "你好, " + name + "!";
+    }
+    console.log("greet('小明'):", greet("小明"));
 
-        // switch 语句
-        let day = 3;
-        switch (day) {
-            case 1:
-                console.log("今天是星期一");
-                break;
-            case 2:
-                console.log("今天是星期二");
-                break;
-            case 3:
-                console.log("今天是星期三");
-                break;
-            default:
-                console.log("未知日期");
-        }
+    // 函数表达式
+    var add = function(a, b) {
+        return a + b;
+    };
+    console.log("add(3, 5):", add(3, 5));
 
-        // ==================== 流程控制 - 循环（for） ====================
-        console.log("=== 循环结构 ===");
+    // 箭头函数（ES6+）
+    var multiply = (a, b) => a * b;
+    console.log("multiply(4, 6):", multiply(4, 6));
 
-        // 普通 for 循环
-        console.log("for 循环 1-5：");
-        for (let i = 1; i <= 5; i++) {
-            console.log("  i =", i);
-        }
+    // 带默认参数的函数
+    var sayHello = function(name = "世界") {
+        return "你好, " + name + "!";
+    };
+    console.log("sayHello():", sayHello());
+    console.log("sayHello('小红'):", sayHello("小红"));
 
-        // for...of 循环（遍历数组）
-        console.log("for...of 遍历数组：");
-        let fruits = ["苹果", "香蕉", "橙子"];
-        for (let fruit of fruits) {
-            console.log("  水果:", fruit);
-        }
+    // 立即执行函数（IIFE）
+    (function() {
+        console.log("这是立即执行函数，运行后自动销毁");
+    })();
 
-        // for...in 循环（遍历对象属性）
-        console.log("for...in 遍历对象：");
-        for (let key in person) {
-            console.log("  " + key + ":", person[key]);
-        }
+    // 回调函数示例
+    function processData(data, callback) {
+        console.log("处理数据:", data);
+        callback(data * 2);
+    }
+    processData(5, function(result) {
+        console.log("回调结果:", result);
+    });
 
-        // while 循环
-        console.log("while 循环（倒计时）：");
-        let count = 3;
-        while (count > 0) {
-            console.log("  倒计时:", count);
-            count--;
-        }
-
-        // do...while 循环（至少执行一次）
-        console.log("do...while 循环：");
-        let n = 1;
-        do {
-            console.log("  执行了", n, "次");
-            n++;
-        } while (n <= 3);
-
-        // ==================== 函数 ====================
-        console.log("=== 函数 ===");
-
-        // 函数声明
-        function greet(name) {
-            return "你好，" + name + "！";
-        }
-        console.log(greet("小明"));
-
-        // 函数表达式
-        const add = function(x, y) {
-            return x + y;
-        };
-        console.log("add(3, 5) =", add(3, 5));
-
-        // 箭头函数（ES6）
-        const multiply = (x, y) => x * y;
-        console.log("multiply(4, 6) =", multiply(4, 6));
-
-        // 箭头函数（带函数体）
-        const max = (a, b) => {
-            if (a > b) {
-                return a;
-            } else {
-                return b;
-            }
-        };
-        console.log("max(10, 7) =", max(10, 7));
-
-        // 默认参数
-        const sayHello = (name = "陌生人") => {
-            console.log("你好，" + name);
-        };
-        sayHello();           // 使用默认参数
-        sayHello("小红");     // 传入参数
-
-        // 函数的 arguments 对象
-        function sum() {
-            let total = 0;
-            for (let i = 0; i < arguments.length; i++) {
-                total += arguments[i];
-            }
-            return total;
-        }
-        console.log("sum(1, 2, 3, 4, 5) =", sum(1, 2, 3, 4, 5));
-
-        // 嵌套函数
-        function outerFunction(x) {
-            function innerFunction(y) {
-                return y * 2;
-            }
-            return innerFunction(x) + 10;
-        }
-        console.log("outerFunction(5) =", outerFunction(5)); // 5*2 + 10 = 20
-
-        console.log("=== JavaScript 基础示例执行完毕 ===");
+    console.log("\n=== 所有知识点演示完毕 ===");
     </script>
 </body>
 </html>
